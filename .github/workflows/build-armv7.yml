@@ -52,15 +52,15 @@ jobs:
       - name: Build F-Droid Release APK
         run: |
           sed -i '/^org.gradle.jvmargs=/d' gradle.properties
-          sed -i '/^kotlin.daemon.jvmargs=/d' gradle.properties
+          sed -i '/^org.gradle.parallel=/d' gradle.properties
           cat <<EOF >> gradle.properties
 
-          org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=512m -Dfile.encoding=UTF-8
-          kotlin.daemon.jvmargs=-Xmx2g -XX:MaxMetaspaceSize=512m
+          org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8
+          org.gradle.parallel=false
           EOF
 
           chmod +x gradlew
-          ./gradlew :amethyst:assembleFdroidRelease -x :amethyst:lintVitalAnalyzeFdroidRelease --max-workers=1 --console=plain
+          ./gradlew :amethyst:assembleFdroidRelease -x :amethyst:lintVitalAnalyzeFdroidRelease --max-workers=1 --console=plain --stacktrace
 
       - name: Sign & Collect ARMv7 APK
         run: |
